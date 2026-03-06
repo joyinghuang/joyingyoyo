@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的個人名片</title>
+    <!-- 引入 Tailwind CSS 讓網頁變漂亮，不需要自己寫複雜的 CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 自定義漸層背景動畫 */
+        body {
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            height: 100vh;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4">
+
+    <!-- 名片主體 -->
+    <div class="bg-white/90 backdrop-blur-md p-8 rounded-3xl shadow-2xl max-w-sm w-full text-center transform transition hover:scale-105 duration-300">
+        
+        <!-- 大頭貼 (使用 Emoji 代替，你也可以換成圖片網址) -->
+        <div class="w-24 h-24 bg-gradient-to-tr from-yellow-400 to-orange-500 rounded-full mx-auto flex items-center justify-center text-5xl shadow-lg mb-6">
+            🚀
+        </div>
+
+        <!-- 標題與介紹 -->
+        <h1 class="text-3xl font-bold text-gray-800 mb-2">你好，我是新手網頁大師</h1>
+        <p class="text-gray-600 mb-6">雖然我剛開始學習，但我對世界充滿好奇心！這是我的第一個網頁作品。</p>
+
+        <!-- 按鈕區域 -->
+        <div class="space-y-3">
+            <button onclick="showMessage('📧 我的信箱：hello@example.com')" class="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl transition duration-200">
+                聯絡我
+            </button>
+            <button onclick="showMessage('🌟 點擊了學習按鈕！')" class="w-full py-3 px-4 bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold rounded-xl transition duration-200">
+                查看作品集
+            </button>
+        </div>
+
+        <!-- 訊息顯示框 (取代傳統 alert) -->
+        <div id="messageBox" class="mt-6 p-3 bg-indigo-50 text-indigo-700 rounded-lg hidden animate-bounce">
+            <!-- 訊息內容會顯示在這裡 -->
+        </div>
+
+        <!-- 頁尾 -->
+        <p class="mt-8 text-xs text-gray-400">© 2024 由 Gemini 輔助設計</p>
+    </div>
+
+    <script>
+        // 簡單的互動邏輯
+        function showMessage(text) {
+            const box = document.getElementById('messageBox');
+            box.innerText = text;
+            box.classList.remove('hidden');
+            
+            // 3秒後自動隱藏
+            setTimeout(() => {
+                box.classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
